@@ -18,5 +18,5 @@ def ODE_La_Ls(
     dy[1] = ((kx1 * Amp + kx2 * Am) * (lc - y[0] - y[1])
              * np.exp(-beta * ((y[0] - lopt) / lopt) ** 2)
              - ks * (np.exp(alpha_s * (y[1] - ls0) / ls0) - 1)) / mu_s
-
+    
     return dy

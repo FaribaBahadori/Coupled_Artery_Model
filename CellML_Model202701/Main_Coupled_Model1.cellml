@@ -1,0 +1,1056 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<model name="Test1" xmlns="http://www.cellml.org/cellml/1.1#" xmlns:cellml="http://www.cellml.org/cellml/1.1#" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Imported units and components &#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;-->
+    <import xlink:href="EC_SMC_Units.cellml">
+        <units name="C_per_mol" units_ref="C_per_mol"/>
+        <units name="first_order_rate_constant" units_ref="first_order_rate_constant"/>
+        <units name="mJ_per_K_per_mol" units_ref="mJ_per_K_per_mol"/>
+        <units name="M_per_cmsq" units_ref="M_per_cmsq"/>
+        <units name="mV" units_ref="mV"/>
+        <units name="per_sec" units_ref="per_sec"/>
+        <units name="per_uM" units_ref="per_uM"/>
+        <units name="per_uM2" units_ref="per_uM2"/>
+        <units name="per_uM_per_sec" units_ref="per_uM_per_sec"/>
+        <units name="uM" units_ref="uM"/>
+        <units name="nS_per_uM" units_ref="nS_per_uM"/>
+        <units name="uA_per_cmsq" units_ref="uA_per_cmsq"/>
+        <units name="uM2" units_ref="uM2"/>
+        <units name="umol_per_cmsq" units_ref="umol_per_cmsq"/>
+        <units name="uM_per_sec" units_ref="uM_per_sec"/>
+    </import>
+    <import xlink:href="SMC_Ca_Model1.cellml">
+        <component component_ref="asm_ca" name="asm_ca"/>
+        <component component_ref="ca_parameters" name="ca_parameters"/>
+        <component component_ref="calcium" name="calcium"/>
+    </import>
+    <import xlink:href="SMC_NO_Model1.cellml">
+        <component component_ref="sGC_SMC" name="sGC_SMC"/>
+    </import>
+    <import xlink:href="EC_Model1.cellml">
+        <component component_ref="Activation_of_G_proteins" name="Activation_of_G_proteins"/>
+        <component component_ref="Activation_of_protein_kinases" name="Activation_of_protein_kinases"/>
+        <component component_ref="Calcium_signalling" name="Calcium_signalling"/>
+        <component component_ref="NO_production" name="NO_production"/>
+        <component component_ref="Phosphorylation_and_formation_of_eNOS_complexes" name="Phosphorylation_and_formation_of_eNOS_complexes"/>
+    </import>
+    <!-- Environmental inputs &#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;-->
+    <component name="Environment">
+        <variable initial_value="tau_c" name="tau" public_interface="out" units="dimensionless"/>
+        <variable initial_value="0" name="tau0" units="dimensionless"/>
+        <variable initial_value="20" name="tau1" units="dimensionless"/>
+        <variable initial_value="8" name="tau2" units="dimensionless"/>
+        <variable initial_value="16" name="tau3" units="dimensionless"/>
+        <variable initial_value="0" name="tau_c" units="dimensionless"/>
+        <variable initial_value="17.5" name="t0_tau" units="second"/>
+        <variable initial_value="300" name="t1_tau" units="second"/>
+        <variable initial_value="350" name="t2_tau" units="second"/>
+        <variable initial_value="400" name="t3_tau" units="second"/>
+        <variable initial_value="500" name="t4_tau" units="second"/>
+        <variable initial_value="0" name="tn0" units="dimensionless"/>
+        <variable initial_value="1" name="tn1" units="dimensionless"/>
+        <variable initial_value="0" name="tn2" units="dimensionless"/>
+        <variable name="time" public_interface="out" units="second"/>
+    </component>
+    <!-- SMC parameters &#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;-->
+    <component name="SMC_Par">
+        <variable name="Ca_in_SMC" public_interface="in" units="uM"/>
+        <variable name="Ca_in_SMC0" public_interface="in" units="uM"/>
+        <variable name="Ca_SR" public_interface="in" units="uM"/>
+        <variable name="Ca_SR0" public_interface="in" units="uM"/>
+        <variable name="Ca_t" public_interface="in" units="uM"/>
+        <variable name="I_ca" public_interface="in" units="uA_per_cmsq"/>
+        <variable name="J_release" public_interface="in" units="uM_per_sec"/>
+        <variable name="rate1" public_interface="in" units="uM_per_sec"/>
+        <variable name="rate_SR" public_interface="in" units="uM_per_sec"/>
+        <variable name="rate_m" public_interface="in" units="uM_per_sec"/>
+        <variable name="rate_m0" public_interface="in" units="uM_per_sec"/>
+        <variable name="J_serca" public_interface="in" units="uM_per_sec"/>
+        <variable name="J_in" public_interface="in" units="uM_per_sec"/>
+        <variable name="J_pm" public_interface="in" units="uM_per_sec"/>
+        <variable name="m" public_interface="in" units="dimensionless"/>
+        <variable name="P" public_interface="in" units="dimensionless"/>
+        <variable name="P_RyR" public_interface="in" units="dimensionless"/>
+        <variable name="V_ca" public_interface="in" units="mV"/>
+        <variable name="V" public_interface="in" units="vmV"/>
+        <variable name="V0" public_interface="in" units="mV"/>
+        <variable name="V1" public_interface="in" units="mV"/>
+        <variable name="t1_KCL" public_interface="in" units="second"/>
+        <variable name="t2_KCL" public_interface="in" units="second"/>
+        <variable name="Ca_E" public_interface="in" units="uM"/>
+        <variable name="Ca_E0" public_interface="in" units="uM"/>
+        <variable name="Ca_E1" public_interface="in" units="uM"/>
+        <variable name="y" public_interface="in" units="dimensionless"/>
+        <variable name="y0" public_interface="in" units="dimensionless"/>
+        <variable name="phi1" public_interface="in" units="per_sec"/>
+        <variable name="phi2" public_interface="in" units="per_sec"/>
+        <variable name="l_1" public_interface="in" units="per_uM_per_sec"/>
+        <variable name="l_2" public_interface="in" units="per_uM_per_sec"/>
+        <variable name="l_3" public_interface="in" units="per_uM_per_sec"/>
+        <variable name="l_4" public_interface="in" units="per_uM_per_sec"/>
+        <variable name="l_5" public_interface="in" units="per_uM_per_sec"/>
+        <variable name="l_m1" public_interface="in" units="per_sec"/>
+        <variable name="l_m2" public_interface="in" units="per_sec"/>
+        <variable name="l_m3" public_interface="in" units="per_sec"/>
+        <variable name="l_m4" public_interface="in" units="per_sec"/>
+        <variable name="l_m5" public_interface="in" units="per_sec"/>
+        <variable name="L1" public_interface="in" units="uM"/>
+        <variable name="L2" public_interface="in" units="uM"/>
+        <variable name="L3" public_interface="in" units="uM"/>
+        <variable name="L4" public_interface="in" units="uM"/>
+        <variable name="L5" public_interface="in" units="uM"/>
+        <variable name="k_ryr0" public_interface="in" units="dimensionless"/>
+        <variable name="k_ryr1" public_interface="in" units="dimensionless"/>
+        <variable name="k_ryr2" public_interface="in" units="uM"/>
+        <variable name="k_ryr3" public_interface="in" units="uM"/>
+        <variable name="delta_SMC" public_interface="in" units="dimensionless"/>
+        <variable name="delta2" public_interface="in" units="dimensionless"/>
+        <variable name="k_RyR" public_interface="in" units="per_sec"/>
+        <variable name="Vm" public_interface="in" units="mV"/>
+        <variable name="km" public_interface="in" units="mV"/>
+        <variable name="gca" public_interface="in" units="nS_per_uM"/>
+        <variable name="F" public_interface="in" units="C_per_mol"/>
+        <variable name="R" public_interface="in" units="mJ_per_K_per_mol"/>
+        <variable name="T" public_interface="in" units="kelvin"/>
+        <variable name="alpha0" public_interface="in" units="uM_per_sec"/>
+        <variable name="alpha1" public_interface="in" units="dimensionless"/>
+        <variable name="Jer" public_interface="in" units="per_sec"/>
+        <variable name="Ve" public_interface="in" units="uM_per_sec"/>
+        <variable name="Ke" public_interface="in" units="uM"/>
+        <variable name="Vp" public_interface="in" units="uM_per_sec"/>
+        <variable name="Kp" public_interface="in" units="uM"/>
+        <variable name="gamma" public_interface="in" units="dimensionless"/>
+        <variable name="Ca_dSR" units="uM"/>
+        <variable name="ne" public_interface="in" units="dimensionless"/>
+        <variable name="np" public_interface="in" units="dimensionless"/>
+        <variable name="nc" public_interface="in" units="dimensionless"/>
+        <variable name="ns" public_interface="in" units="dimensionless"/>
+        <variable name="ns0" public_interface="in" units="dimensionless"/>
+        <variable name="h_inf" public_interface="in" units="dimensionless"/>
+        <variable name="h" public_interface="in" units="dimensionless"/>
+        <variable name="h0" public_interface="in" units="dimensionless"/>
+        <variable name="Vh" public_interface="in" units="mV"/>
+        <variable name="Vt" public_interface="in" units="mV"/>
+        <variable name="kh" public_interface="in" units="mV"/>
+        <variable name="kt" public_interface="in" units="mV"/>
+        <variable name="th" public_interface="in" units="second"/>
+        <variable name="th0" public_interface="in" units="second"/>
+        <variable name="tb" public_interface="in" units="second"/>
+        <variable name="V_Ca" public_interface="in" units="mV"/>
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+                <eq/>
+                <ci>Ca_dSR</ci>
+                <apply>
+                    <minus/>
+                    <apply>
+                        <divide/>
+                        <apply>
+                            <minus/>
+                            <cn cellml:units="uM">27.5</cn>
+                            <ci>Ca_SR</ci>
+                        </apply>
+                        <ci>Ca_in_SMC</ci>
+                    </apply>
+                    <cn cellml:units="uM">0.05</cn>
+                </apply>
+            </apply>
+        </math>
+    </component>
+    <component name="NO_sGC">
+        <variable name="cGMP_EC" public_interface="in" units="uM"/>
+        <variable name="eNOS_CaM" public_interface="in" units="uM"/>
+        <variable name="eNOS_CaM_star" public_interface="in" units="uM"/>
+        <variable name="J_dif" public_interface="out" units="uM_per_sec"/>
+        <variable initial_value="0.1" name="k_dif" units="uM_per_sec"/>
+        <variable name="NO_EC" public_interface="in" units="uM"/>
+        <variable name="Q_sGC" public_interface="in" units="uM_per_sec"/>
+        <variable name="Q_NO" public_interface="in" units="uM_per_sec"/>
+        <variable name="Q_RBC" public_interface="in" units="uM_per_sec"/>
+        <variable name="NO_rate" public_interface="in" units="uM_per_sec"/>
+        <variable name="Eb" public_interface="in" units="dimensionless"/>
+        <variable name="E6c" public_interface="in" units="dimensionless"/>
+        <variable initial_value="0.1285" name="E6c0" public_interface="out" units="dimensionless"/>
+        <variable name="E5c" public_interface="in" units="dimensionless"/>
+        <variable initial_value="0.0714" name="E5c0" public_interface="out" units="dimensionless"/>
+        <variable name="NO_SMC" public_interface="in" units="uM"/>
+        <variable initial_value="0.0081" name="NO_SMC0" public_interface="out" units="uM"/>
+        <variable initial_value="2000" name="h_one" public_interface="out" units="per_uM_per_sec"/>
+        <variable initial_value="100" name="hm1" public_interface="out" units="per_sec"/>
+        <variable initial_value="0.1" name="h_two" public_interface="out" units="per_sec"/>
+        <variable initial_value="3" name="h_three" public_interface="out" units="per_uM_per_sec"/>
+        <variable name="h_four" public_interface="in" units="per_sec"/>
+        <variable name="cGMP_SMC" public_interface="in" units="uM"/>
+        <variable initial_value="4.5052" name="cGMP_SMC0" public_interface="out" units="uM"/>
+        <variable name="vd" public_interface="in" units="uM_per_sec"/>
+        <variable name="vp" public_interface="in" units="uM_per_sec"/>
+        <variable initial_value="0.852" name="Vm_sgc" public_interface="out" units="uM_per_sec"/>
+        <variable initial_value="2" name="Km_pde" public_interface="out" units="uM"/>
+        <variable initial_value="0.0195" name="K_pde" public_interface="out" units="per_sec"/>
+        <variable initial_value="0.01" name="k_dno" public_interface="out" units="per_sec"/>
+        <variable initial_value="0" name="J_no" public_interface="out" units="uM_per_sec"/>
+        <variable initial_value="2" name="m4" public_interface="out" units="dimensionless"/>
+        <variable initial_value="0.011" name="H_four" public_interface="out" units="per_sec"/>
+        <variable initial_value="0.0086" name="k_mlcpb" public_interface="out" units="per_sec"/>
+        <variable initial_value="50" name="k_mlcpc" public_interface="out" units="per_sec"/>
+        <variable initial_value="5.5" name="k_mlcpm" public_interface="out" units="uM"/>
+        <variable initial_value="2" name="n_mlcph" public_interface="out" units="dimensionless"/>
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+                <eq/>
+                <ci>J_dif</ci>
+                <apply>
+                    <times/>
+                    <ci>k_dif</ci>
+                    <apply>
+                        <minus/>
+                        <ci>NO_EC</ci>
+                        <ci>NO_SMC</ci>
+                    </apply>
+                </apply>
+            </apply>
+        </math>
+    </component>
+    <component name="kay2">
+        <variable name="time" public_interface="in" units="second"/>
+        <variable name="k1a" public_interface="in" units="per_sec"/>
+        <variable name="k1b" public_interface="in" units="per_sec"/>
+        <variable name="k2" public_interface="out" units="per_sec"/>
+        <variable name="k2y" public_interface="in" units="per_sec"/>
+        <variable name="k2h" public_interface="in" units="per_sec"/>
+        <variable initial_value="0.88" name="k3" public_interface="out" units="first_order_rate_constant"/>
+        <variable name="k_dno" public_interface="in" units="per_sec"/>
+        <variable name="k2b" public_interface="in" units="per_sec"/>
+        <variable name="kon" public_interface="in" units="dimensionless"/>
+        <variable name="koff" public_interface="in" units="per_sec"/>
+        <variable name="kon1" public_interface="in" units="dimensionless"/>
+        <variable name="kon2" public_interface="in" units="uM"/>
+        <variable name="koff1" public_interface="in" units="per_sec"/>
+        <variable name="tau" public_interface="in" units="dimensionless"/>
+        <variable name="tp" public_interface="in" units="second"/>
+        <variable initial_value="1" name="mm" units="dimensionless"/>
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+                <eq/>
+                <ci>k2</ci>
+                <apply>
+                    <divide/>
+                    <apply>
+                        <plus/>
+                        <ci>k2h</ci>
+                        <ci>k2y</ci>
+                    </apply>
+                    <ci>mm</ci>
+                </apply>
+            </apply>
+        </math>
+    </component>
+    <component name="M">
+        <variable name="AM" public_interface="in" units="dimensionless"/>
+        <variable initial_value="1" name="M" public_interface="out" units="dimensionless"/>
+        <variable name="Mp" public_interface="in" units="dimensionless"/>
+        <variable name="k1" public_interface="in" units="first_order_rate_constant"/>
+        <variable name="k2" public_interface="in" units="first_order_rate_constant"/>
+        <variable name="k7" public_interface="in" units="first_order_rate_constant"/>
+        <variable name="time" public_interface="in" units="second"/>
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+                <eq/>
+                <apply>
+                    <diff/>
+                    <bvar>
+                        <ci>time</ci>
+                    </bvar>
+                    <ci>M</ci>
+                </apply>
+                <apply>
+                    <plus/>
+                    <apply>
+                        <times/>
+                        <apply>
+                            <minus/>
+                            <ci>k1</ci>
+                        </apply>
+                        <ci>M</ci>
+                    </apply>
+                    <apply>
+                        <times/>
+                        <ci>k2</ci>
+                        <ci>Mp</ci>
+                    </apply>
+                    <apply>
+                        <times/>
+                        <ci>k7</ci>
+                        <ci>AM</ci>
+                    </apply>
+                </apply>
+            </apply>
+        </math>
+    </component>
+    <component name="Mp">
+        <variable name="AMp" public_interface="in" units="dimensionless"/>
+        <variable initial_value="0" name="Mp" public_interface="out" units="dimensionless"/>
+        <variable name="M" public_interface="in" units="dimensionless"/>
+        <variable name="k1" public_interface="in" units="first_order_rate_constant"/>
+        <variable name="k2" public_interface="in" units="first_order_rate_constant"/>
+        <variable name="k3" public_interface="in" units="first_order_rate_constant"/>
+        <variable name="k4" public_interface="in" units="first_order_rate_constant"/>
+        <variable name="time" public_interface="in" units="second"/>
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+                <eq/>
+                <apply>
+                    <diff/>
+                    <bvar>
+                        <ci>time</ci>
+                    </bvar>
+                    <ci>Mp</ci>
+                </apply>
+                <apply>
+                    <minus/>
+                    <apply>
+                        <plus/>
+                        <apply>
+                            <times/>
+                            <ci>k4</ci>
+                            <ci>AMp</ci>
+                        </apply>
+                        <apply>
+                            <times/>
+                            <ci>k1</ci>
+                            <ci>M</ci>
+                        </apply>
+                    </apply>
+                    <apply>
+                        <times/>
+                        <apply>
+                            <plus/>
+                            <ci>k2</ci>
+                            <ci>k3</ci>
+                        </apply>
+                        <ci>Mp</ci>
+                    </apply>
+                </apply>
+            </apply>
+        </math>
+    </component>
+    <component name="AM">
+        <variable initial_value="0" name="AM" public_interface="out" units="dimensionless"/>
+        <variable name="AMp" public_interface="in" units="dimensionless"/>
+        <variable name="k5" public_interface="in" units="first_order_rate_constant"/>
+        <variable name="k6" public_interface="in" units="first_order_rate_constant"/>
+        <variable name="k7" public_interface="in" units="first_order_rate_constant"/>
+        <variable name="time" public_interface="in" units="second"/>
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+                <eq/>
+                <apply>
+                    <diff/>
+                    <bvar>
+                        <ci>time</ci>
+                    </bvar>
+                    <ci>AM</ci>
+                </apply>
+                <apply>
+                    <minus/>
+                    <apply>
+                        <times/>
+                        <ci>k5</ci>
+                        <ci>AMp</ci>
+                    </apply>
+                    <apply>
+                        <times/>
+                        <apply>
+                            <plus/>
+                            <ci>k6</ci>
+                            <ci>k7</ci>
+                        </apply>
+                        <ci>AM</ci>
+                    </apply>
+                </apply>
+            </apply>
+        </math>
+    </component>
+    <component name="AMp">
+        <variable name="M" public_interface="in" units="dimensionless"/>
+        <variable name="AM" public_interface="in" units="dimensionless"/>
+        <variable name="AMp" public_interface="out" units="dimensionless"/>
+        <variable name="Mp" public_interface="in" units="dimensionless"/>
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+                <eq/>
+                <ci>AMp</ci>
+                <apply>
+                    <minus/>
+                    <cn cellml:units="dimensionless">1</cn>
+                    <apply>
+                        <plus/>
+                        <ci>M</ci>
+                        <ci>AM</ci>
+                        <ci>Mp</ci>
+                    </apply>
+                </apply>
+            </apply>
+        </math>
+    </component>
+    <component name="phosphorylation">
+        <variable name="AMp" public_interface="in" units="dimensionless"/>
+        <variable name="Mp" public_interface="in" units="dimensionless"/>
+        <variable name="phosphorylation" units="dimensionless"/>
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+                <eq/>
+                <ci>phosphorylation</ci>
+                <apply>
+                    <plus/>
+                    <ci>AMp</ci>
+                    <ci>Mp</ci>
+                </apply>
+            </apply>
+        </math>
+    </component>
+    <component name="stress">
+        <variable name="AMp" public_interface="in" units="dimensionless"/>
+        <variable name="AM" public_interface="in" units="dimensionless"/>
+        <variable name="stress_Index" units="dimensionless"/>
+        <variable name="stress" units="dimensionless"/>
+        <variable initial_value="2.06" name="Max_stress" units="dimensionless"/>
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+                <eq/>
+                <ci>stress_Index</ci>
+                <apply>
+                    <plus/>
+                    <ci>AMp</ci>
+                    <ci>AM</ci>
+                </apply>
+            </apply>
+            <apply>
+                <eq/>
+                <ci>stress</ci>
+                <apply>
+                    <times/>
+                    <apply>
+                        <plus/>
+                        <ci>AMp</ci>
+                        <ci>AM</ci>
+                    </apply>
+                    <ci>Max_stress</ci>
+                </apply>
+            </apply>
+        </math>
+    </component>
+    <component name="model_parameters1">
+        <variable name="k1" public_interface="in" units="first_order_rate_constant"/>
+        <variable name="k2" public_interface="in" units="first_order_rate_constant"/>
+        <variable name="k5" public_interface="out" units="first_order_rate_constant"/>
+        <variable name="k6" public_interface="out" units="first_order_rate_constant"/>
+        <variable initial_value="0.11" name="k4" public_interface="out" units="first_order_rate_constant"/>
+        <variable initial_value="0.03" name="k7" public_interface="out" units="first_order_rate_constant"/>
+        <variable name="time" public_interface="in" units="second"/>
+        <variable name="P" public_interface="in" units="dimensionless"/>
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+                <eq/>
+                <ci>k6</ci>
+                <ci>k1</ci>
+            </apply>
+            <apply>
+                <eq/>
+                <ci>k5</ci>
+                <ci>k2</ci>
+            </apply>
+        </math>
+    </component>
+    <!-- EC parameters &#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;-->
+    <component name="EC_par">
+        <variable initial_value="1" name="cc" public_interface="out" units="dimensionless"/>
+        <variable name="a_0" public_interface="in" units="uM2"/>
+        <variable name="a_1" public_interface="in" units="uM"/>
+        <variable name="AKT_star" public_interface="in" units="uM"/>
+        <variable name="AKT_tot" public_interface="in" units="uM"/>
+        <variable name="alpha" public_interface="in" units="per_sec"/>
+        <variable name="a_PI3K" public_interface="in" units="dimensionless"/>
+        <variable name="b_0" public_interface="in" units="dimensionless"/>
+        <variable name="b_1" public_interface="in" units="uM"/>
+        <variable name="B_tot" public_interface="in" units="uM"/>
+        <variable name="beta" public_interface="in" units="dimensionless"/>
+        <variable name="Ca_c" public_interface="in" units="uM"/>
+        <variable name="Ca_c0" public_interface="in" units="uM"/>
+        <variable name="Ca_b" public_interface="in" units="uM"/>
+        <variable name="Ca_e" public_interface="in" units="uM"/>
+        <variable name="Ca_s0" public_interface="in" units="uM"/>
+        <variable name="Ca_s" public_interface="in" units="uM"/>
+        <variable name="Ca4_CaM" public_interface="in" units="uM"/>
+        <variable name="CaM_tot" public_interface="in" units="uM"/>
+        <variable name="cGMP_EC" public_interface="in" units="uM"/>
+        <variable name="delta" public_interface="in" units="dimensionless"/>
+        <variable name="eNOS_CaM" public_interface="in" units="uM"/>
+        <variable name="eNOS_CaM_star" public_interface="in" units="uM"/>
+        <variable name="eNOS_Cav" public_interface="in" units="uM"/>
+        <variable name="eNOS_Cav_0" public_interface="in" units="uM"/>
+        <variable name="eNOS_tot" public_interface="in" units="uM"/>
+        <variable name="eta" public_interface="in" units="per_sec"/>
+        <variable name="G" public_interface="in" units="uM"/>
+        <variable name="g_0" public_interface="in" units="uM2"/>
+        <variable name="g_1" public_interface="in" units="uM"/>
+        <variable name="Gt" public_interface="in" units="uM"/>
+        <variable name="IP3" public_interface="in" units="uM"/>
+        <variable name="k_1p" public_interface="in" units="per_sec"/>
+        <variable name="k_2" public_interface="in" units="uM"/>
+        <variable name="k_2p" public_interface="in" units="per_sec"/>
+        <variable name="k_3" public_interface="in" units="uM"/>
+        <variable name="k_5" public_interface="in" units="uM"/>
+        <variable name="k_a" public_interface="in" units="per_sec"/>
+        <variable name="k_AKT_negative" public_interface="in" units="per_sec"/>
+        <variable name="k_AKT_positive" public_interface="in" units="per_sec"/>
+        <variable name="k_Ca4_CaM" public_interface="in" units="per_sec"/>
+        <variable name="k_CaM_negative" public_interface="in" units="per_sec"/>
+        <variable name="k_CaM_positive" public_interface="in" units="per_sec"/>
+        <variable name="k_CCE" public_interface="in" units="per_sec"/>
+        <variable name="k_cGMP" public_interface="in" units="uM"/>
+        <variable name="K_cp" public_interface="in" units="per_uM"/>
+        <variable name="k_d" public_interface="in" units="per_sec"/>
+        <variable name="k_dCaM" public_interface="in" units="dimensionless"/>
+        <variable name="k_eAKT_max" public_interface="in" units="per_sec"/>
+        <variable name="k_eAKT_negative" public_interface="in" units="per_sec"/>
+        <variable name="k_eAKT_positive" public_interface="in" units="per_sec"/>
+        <variable name="k_half_CaM" public_interface="in" units="uM"/>
+        <variable name="k_leak" public_interface="in" units="per_uM_per_sec"/>
+        <variable name="k_off" public_interface="in" units="per_sec"/>
+        <variable name="k_on" public_interface="in" units="per_uM_per_sec"/>
+        <variable name="k_out" public_interface="in" units="uM_per_sec"/>
+        <variable name="k_PIP2_negative" public_interface="in" units="per_sec"/>
+        <variable name="k_PIP2_positive" public_interface="in" units="per_sec"/>
+        <variable name="k_PKC_negative" public_interface="in" units="per_sec"/>
+        <variable name="k_PKC_positive" public_interface="in" units="per_sec"/>
+        <variable name="k_rel" public_interface="in" units="per_sec"/>
+        <variable name="k_res" public_interface="in" units="uM_per_sec"/>
+        <variable name="k_Thr_negative" public_interface="in" units="per_sec"/>
+        <variable name="k_Thr_positive" public_interface="in" units="per_sec"/>
+        <variable name="lambda" public_interface="in" units="dimensionless"/>
+        <variable name="lambda_NO" public_interface="in" units="per_sec"/>
+        <variable name="m_1" public_interface="in" units="per_uM"/>
+        <variable name="M_ATP" public_interface="in" units="dimensionless"/>
+        <variable name="mu1" public_interface="in" units="per_sec"/>
+        <variable name="N" public_interface="in" units="dimensionless"/>
+        <variable name="NO_EC" public_interface="in" units="uM"/>
+        <variable name="NO_EC0" public_interface="in" units="uM"/>
+        <variable name="Phi" public_interface="in" units="dimensionless"/>
+        <variable name="PIP2" public_interface="in" units="uM"/>
+        <variable name="PIP3" public_interface="in" units="uM"/>
+        <variable name="PIP3_max" public_interface="in" units="uM"/>
+        <variable name="PIP3_min" public_interface="in" units="uM"/>
+        <variable name="PIP2_tot" public_interface="in" units="uM"/>
+        <variable name="PKC_star" public_interface="in" units="uM"/>
+        <variable name="PKC_tot" public_interface="in" units="uM"/>
+        <variable name="psi" public_interface="in" units="per_uM"/>
+        <variable name="q_CCE" public_interface="in" units="uM_per_sec"/>
+        <variable name="q_in" public_interface="in" units="uM_per_sec"/>
+        <variable name="q_max" public_interface="in" units="uM_per_sec"/>
+        <variable name="q_MSIC" public_interface="in" units="uM_per_sec"/>
+        <variable name="Q_NO" public_interface="in" units="uM_per_sec"/>
+        <variable name="q_out" public_interface="in" units="uM_per_sec"/>
+        <variable name="q_rel" public_interface="in" units="uM_per_sec"/>
+        <variable name="q_res" public_interface="in" units="uM_per_sec"/>
+        <variable name="Q_sGC" public_interface="in" units="uM_per_sec"/>
+        <variable name="Q_RBC" public_interface="in" units="uM_per_sec"/>
+        <variable name="NO_rate" public_interface="in" units="uM_per_sec"/>
+        <variable name="r" public_interface="in" units="per_sec"/>
+        <variable name="r_f" public_interface="in" units="per_sec"/>
+        <variable name="R_NO_max" public_interface="in" units="per_sec"/>
+        <variable name="r_r" public_interface="in" units="per_sec"/>
+        <variable name="R_star" public_interface="in" units="dimensionless"/>
+        <variable name="sGC" public_interface="in" units="uM"/>
+        <variable name="theta" public_interface="in" units="dimensionless"/>
+        <variable name="v_cGMP_max" public_interface="in" units="uM_per_sec"/>
+        <variable name="v_r" public_interface="in" units="dimensionless"/>
+        <variable name="W" public_interface="in" units="dimensionless"/>
+        <variable name="W_0" public_interface="in" units="dimensionless"/>
+        <variable name="X" public_interface="in" units="per_sec"/>
+        <variable name="xi" public_interface="in" units="per_uM2"/>
+        <variable name="Z" public_interface="in" units="dimensionless"/>
+    </component>
+    <!-- Component connections &#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;-->
+    <connection>
+        <map_components component_1="NO_sGC" component_2="sGC_SMC"/>
+        <map_variables variable_1="Eb" variable_2="Eb"/>
+        <map_variables variable_1="E5c" variable_2="E5c"/>
+        <map_variables variable_1="E5c0" variable_2="E5c0"/>
+        <map_variables variable_1="E6c" variable_2="E6c"/>
+        <map_variables variable_1="E6c0" variable_2="E6c0"/>
+        <map_variables variable_1="NO_SMC" variable_2="NO_SMC"/>
+        <map_variables variable_1="NO_SMC0" variable_2="NO_SMC0"/>
+        <map_variables variable_1="h_one" variable_2="h_one"/>
+        <map_variables variable_1="hm1" variable_2="hm1"/>
+        <map_variables variable_1="h_two" variable_2="h_two"/>
+        <map_variables variable_1="h_three" variable_2="h_three"/>
+        <map_variables variable_1="h_four" variable_2="h_four"/>
+        <map_variables variable_1="cGMP_SMC" variable_2="cGMP_SMC"/>
+        <map_variables variable_1="cGMP_SMC0" variable_2="cGMP_SMC0"/>
+        <map_variables variable_1="vd" variable_2="vd"/>
+        <map_variables variable_1="vp" variable_2="vp"/>
+        <map_variables variable_1="Vm_sgc" variable_2="Vm_sgc"/>
+        <map_variables variable_1="Km_pde" variable_2="Km_pde"/>
+        <map_variables variable_1="K_pde" variable_2="K_pde"/>
+        <map_variables variable_1="k_dno" variable_2="k_dno"/>
+        <map_variables variable_1="J_no" variable_2="J_no"/>
+        <map_variables variable_1="m4" variable_2="m4"/>
+        <map_variables variable_1="J_dif" variable_2="J_dif"/>
+        <map_variables variable_1="H_four" variable_2="H_four"/>
+        <map_variables variable_1="k_mlcpb" variable_2="k_mlcpb"/>
+        <map_variables variable_1="k_mlcpc" variable_2="k_mlcpc"/>
+        <map_variables variable_1="k_mlcpm" variable_2="k_mlcpm"/>
+        <map_variables variable_1="n_mlcph" variable_2="n_mlcph"/>
+    </connection>
+    <connection>
+        <map_components component_1="asm_ca" component_2="calcium"/>
+        <map_variables variable_1="Ca_in_SMC" variable_2="Ca_in_SMC"/>
+    </connection>
+    <connection>
+        <map_components component_1="asm_ca" component_2="SMC_Par"/>
+        <map_variables variable_1="Ca_in_SMC" variable_2="Ca_in_SMC"/>
+        <map_variables variable_1="Ca_in_SMC0" variable_2="Ca_in_SMC0"/>
+        <map_variables variable_1="Ca_SR" variable_2="Ca_SR"/>
+        <map_variables variable_1="Ca_SR0" variable_2="Ca_SR0"/>
+        <map_variables variable_1="Ca_t" variable_2="Ca_t"/>
+        <map_variables variable_1="J_release" variable_2="J_release"/>
+        <map_variables variable_1="rate1" variable_2="rate1"/>
+        <map_variables variable_1="rate_SR" variable_2="rate_SR"/>
+        <map_variables variable_1="rate_m" variable_2="rate_m"/>
+        <map_variables variable_1="rate_m0" variable_2="rate_m0"/>
+        <map_variables variable_1="J_serca" variable_2="J_serca"/>
+        <map_variables variable_1="J_in" variable_2="J_in"/>
+        <map_variables variable_1="J_pm" variable_2="J_pm"/>
+        <map_variables variable_1="m" variable_2="m"/>
+        <map_variables variable_1="V_ca" variable_2="V_ca"/>
+        <map_variables variable_1="P_RyR" variable_2="P_RyR"/>
+        <map_variables variable_1="I_ca" variable_2="I_ca"/>
+        <map_variables variable_1="V" variable_2="V"/>
+        <map_variables variable_1="V0" variable_2="V0"/>
+        <map_variables variable_1="V1" variable_2="V1"/>
+        <map_variables variable_1="t1_KCL" variable_2="t1_KCL"/>
+        <map_variables variable_1="t2_KCL" variable_2="t2_KCL"/>
+        <map_variables variable_1="Ca_E" variable_2="Ca_E"/>
+        <map_variables variable_1="Ca_E0" variable_2="Ca_E0"/>
+        <map_variables variable_1="Ca_E1" variable_2="Ca_E1"/>
+        <map_variables variable_1="y" variable_2="y"/>
+        <map_variables variable_1="y0" variable_2="y0"/>
+        <map_variables variable_1="phi1" variable_2="phi1"/>
+        <map_variables variable_1="phi2" variable_2="phi2"/>
+        <map_variables variable_1="L1" variable_2="L1"/>
+        <map_variables variable_1="L2" variable_2="L2"/>
+        <map_variables variable_1="L3" variable_2="L3"/>
+        <map_variables variable_1="L4" variable_2="L4"/>
+        <map_variables variable_1="L5" variable_2="L5"/>
+        <map_variables variable_1="ne" variable_2="ne"/>
+        <map_variables variable_1="np" variable_2="np"/>
+        <map_variables variable_1="nc" variable_2="nc"/>
+        <map_variables variable_1="ns" variable_2="ns"/>
+        <map_variables variable_1="ns0" variable_2="ns0"/>
+        <map_variables variable_1="h_inf" variable_2="h_inf"/>
+        <map_variables variable_1="h" variable_2="h"/>
+        <map_variables variable_1="h0" variable_2="h0"/>
+        <map_variables variable_1="Vh" variable_2="Vh"/>
+        <map_variables variable_1="Vt" variable_2="Vt"/>
+        <map_variables variable_1="kh" variable_2="kh"/>
+        <map_variables variable_1="kt" variable_2="kt"/>
+        <map_variables variable_1="th" variable_2="th"/>
+        <map_variables variable_1="th0" variable_2="th0"/>
+        <map_variables variable_1="tb" variable_2="tb"/>
+        <map_variables variable_1="V_Ca" variable_2="V_Ca"/>
+    </connection>
+    <connection>
+        <map_components component_1="SMC_Par" component_2="ca_parameters"/>
+        <map_variables variable_1="l_1" variable_2="l_1"/>
+        <map_variables variable_1="l_2" variable_2="l_2"/>
+        <map_variables variable_1="l_3" variable_2="l_3"/>
+        <map_variables variable_1="l_4" variable_2="l_4"/>
+        <map_variables variable_1="l_5" variable_2="l_5"/>
+        <map_variables variable_1="l_m1" variable_2="l_m1"/>
+        <map_variables variable_1="l_m2" variable_2="l_m2"/>
+        <map_variables variable_1="l_m3" variable_2="l_m3"/>
+        <map_variables variable_1="l_m4" variable_2="l_m4"/>
+        <map_variables variable_1="l_m5" variable_2="l_m5"/>
+        <map_variables variable_1="k_ryr0" variable_2="k_ryr0"/>
+        <map_variables variable_1="k_ryr1" variable_2="k_ryr1"/>
+        <map_variables variable_1="k_ryr2" variable_2="k_ryr2"/>
+        <map_variables variable_1="k_ryr3" variable_2="k_ryr3"/>
+        <map_variables variable_1="delta_SMC" variable_2="delta_SMC"/>
+        <map_variables variable_1="delta2" variable_2="delta2"/>
+        <map_variables variable_1="k_RyR" variable_2="k_RyR"/>
+        <map_variables variable_1="Vm" variable_2="Vm"/>
+        <map_variables variable_1="km" variable_2="km"/>
+        <map_variables variable_1="gca" variable_2="gca"/>
+        <map_variables variable_1="F" variable_2="F"/>
+        <map_variables variable_1="R" variable_2="R"/>
+        <map_variables variable_1="T" variable_2="T"/>
+        <map_variables variable_1="alpha0" variable_2="alpha0"/>
+        <map_variables variable_1="alpha1" variable_2="alpha1"/>
+        <map_variables variable_1="Jer" variable_2="Jer"/>
+        <map_variables variable_1="Ve" variable_2="Ve"/>
+        <map_variables variable_1="Ke" variable_2="Ke"/>
+        <map_variables variable_1="Vp" variable_2="Vp"/>
+        <map_variables variable_1="Kp" variable_2="Kp"/>
+        <map_variables variable_1="gamma" variable_2="gamma"/>
+    </connection>
+    <connection>
+        <map_components component_1="calcium" component_2="model_parameters1"/>
+        <map_variables variable_1="k1" variable_2="k1"/>
+        <map_variables variable_1="P" variable_2="P"/>
+    </connection>
+    <connection>
+        <map_components component_1="kay2" component_2="model_parameters1"/>
+        <map_variables variable_1="k2" variable_2="k2"/>
+    </connection>
+    <connection>
+        <map_components component_1="sGC_SMC" component_2="kay2"/>
+        <map_variables variable_1="k2y" variable_2="k2y"/>
+        <map_variables variable_1="k_dno" variable_2="k_dno"/>
+    </connection>
+    <connection>
+        <map_components component_1="sGC_SMC" component_2="calcium"/>
+        <map_variables variable_1="k2y" variable_2="k2y"/>
+    </connection>
+    <connection>
+        <map_components component_1="SMC_Par" component_2="calcium"/>
+        <map_variables variable_1="P" variable_2="P"/>
+    </connection>
+    <connection>
+        <map_components component_1="calcium" component_2="kay2"/>
+        <map_variables variable_1="k2h" variable_2="k2h"/>
+        <map_variables variable_1="k1a" variable_2="k1a"/>
+        <map_variables variable_1="k1b" variable_2="k1b"/>
+        <map_variables variable_1="k2b" variable_2="k2b"/>
+        <map_variables variable_1="kon" variable_2="kon"/>
+        <map_variables variable_1="kon1" variable_2="kon1"/>
+        <map_variables variable_1="kon2" variable_2="kon2"/>
+        <map_variables variable_1="koff" variable_2="koff"/>
+        <map_variables variable_1="koff1" variable_2="koff1"/>
+        <map_variables variable_1="tp" variable_2="tp"/>
+    </connection>
+    <connection>
+        <map_components component_1="M" component_2="Environment"/>
+        <map_variables variable_1="time" variable_2="time"/>
+    </connection>
+    <connection>
+        <map_components component_1="Mp" component_2="Environment"/>
+        <map_variables variable_1="time" variable_2="time"/>
+    </connection>
+    <connection>
+        <map_components component_1="AM" component_2="Environment"/>
+        <map_variables variable_1="time" variable_2="time"/>
+    </connection>
+    <connection>
+        <map_components component_1="Environment" component_2="calcium"/>
+        <map_variables variable_1="time" variable_2="time"/>
+    </connection>
+    <connection>
+        <map_components component_1="Environment" component_2="asm_ca"/>
+        <map_variables variable_1="time" variable_2="time"/>
+    </connection>
+    <connection>
+        <map_components component_1="Environment" component_2="sGC_SMC"/>
+        <map_variables variable_1="time" variable_2="time"/>
+    </connection>
+    <connection>
+        <map_components component_1="M" component_2="model_parameters1"/>
+        <map_variables variable_1="k7" variable_2="k7"/>
+        <map_variables variable_1="k1" variable_2="k1"/>
+    </connection>
+    <connection>
+        <map_components component_1="M" component_2="kay2"/>
+        <map_variables variable_1="k2" variable_2="k2"/>
+    </connection>
+    <connection>
+        <map_components component_1="Mp" component_2="model_parameters1"/>
+        <map_variables variable_1="k4" variable_2="k4"/>
+        <map_variables variable_1="k1" variable_2="k1"/>
+    </connection>
+    <connection>
+        <map_components component_1="Mp" component_2="kay2"/>
+        <map_variables variable_1="k2" variable_2="k2"/>
+        <map_variables variable_1="k3" variable_2="k3"/>
+    </connection>
+    <connection>
+        <map_components component_1="AM" component_2="model_parameters1"/>
+        <map_variables variable_1="k5" variable_2="k5"/>
+        <map_variables variable_1="k6" variable_2="k6"/>
+        <map_variables variable_1="k7" variable_2="k7"/>
+    </connection>
+    <connection>
+        <map_components component_1="AM" component_2="M"/>
+        <map_variables variable_1="AM" variable_2="AM"/>
+    </connection>
+    <connection>
+        <map_components component_1="AM" component_2="AMp"/>
+        <map_variables variable_1="AMp" variable_2="AMp"/>
+        <map_variables variable_1="AM" variable_2="AM"/>
+    </connection>
+    <connection>
+        <map_components component_1="M" component_2="Mp"/>
+        <map_variables variable_1="M" variable_2="M"/>
+        <map_variables variable_1="Mp" variable_2="Mp"/>
+    </connection>
+    <connection>
+        <map_components component_1="Mp" component_2="AMp"/>
+        <map_variables variable_1="Mp" variable_2="Mp"/>
+        <map_variables variable_1="AMp" variable_2="AMp"/>
+    </connection>
+    <connection>
+        <map_components component_1="M" component_2="AMp"/>
+        <map_variables variable_1="M" variable_2="M"/>
+    </connection>
+    <connection>
+        <map_components component_1="phosphorylation" component_2="AMp"/>
+        <map_variables variable_1="AMp" variable_2="AMp"/>
+    </connection>
+    <connection>
+        <map_components component_1="phosphorylation" component_2="Mp"/>
+        <map_variables variable_1="Mp" variable_2="Mp"/>
+    </connection>
+    <connection>
+        <map_components component_1="stress" component_2="AMp"/>
+        <map_variables variable_1="AMp" variable_2="AMp"/>
+    </connection>
+    <connection>
+        <map_components component_1="stress" component_2="AM"/>
+        <map_variables variable_1="AM" variable_2="AM"/>
+    </connection>
+    <connection>
+        <map_components component_1="Environment" component_2="Activation_of_G_proteins"/>
+        <map_variables variable_1="time" variable_2="time"/>
+        <map_variables variable_1="tau" variable_2="tau"/>
+    </connection>
+    <connection>
+        <map_components component_1="Environment" component_2="Calcium_signalling"/>
+        <map_variables variable_1="time" variable_2="time"/>
+        <map_variables variable_1="tau" variable_2="tau"/>
+    </connection>
+    <connection>
+        <map_components component_1="Environment" component_2="Activation_of_protein_kinases"/>
+        <map_variables variable_1="time" variable_2="time"/>
+        <map_variables variable_1="tau" variable_2="tau"/>
+    </connection>
+    <connection>
+        <map_components component_1="Environment" component_2="Phosphorylation_and_formation_of_eNOS_complexes"/>
+        <map_variables variable_1="time" variable_2="time"/>
+    </connection>
+    <connection>
+        <map_components component_1="Environment" component_2="NO_production"/>
+        <map_variables variable_1="time" variable_2="time"/>
+    </connection>
+    <connection>
+        <map_components component_1="Activation_of_G_proteins" component_2="Calcium_signalling"/>
+        <map_variables variable_1="IP3" variable_2="IP3"/>
+    </connection>
+    <connection>
+        <map_components component_1="NO_production" component_2="Calcium_signalling"/>
+        <map_variables variable_1="cGMP_EC" variable_2="cGMP_EC"/>
+    </connection>
+    <connection>
+        <map_components component_1="Activation_of_G_proteins" component_2="Activation_of_protein_kinases"/>
+        <map_variables variable_1="k_PIP2_positive" variable_2="k_PIP2_positive"/>
+        <map_variables variable_1="PIP3" variable_2="PIP3"/>
+        <map_variables variable_1="PIP2_tot" variable_2="PIP2_tot"/>
+    </connection>
+    <connection>
+        <map_components component_1="Phosphorylation_and_formation_of_eNOS_complexes" component_2="NO_production"/>
+        <map_variables variable_1="eNOS_CaM" variable_2="eNOS_CaM"/>
+        <map_variables variable_1="eNOS_CaM_star" variable_2="eNOS_CaM_star"/>
+    </connection>
+    <connection>
+        <map_components component_1="Phosphorylation_and_formation_of_eNOS_complexes" component_2="Calcium_signalling"/>
+        <map_variables variable_1="Ca_c" variable_2="Ca_c"/>
+    </connection>
+    <connection>
+        <map_components component_1="Phosphorylation_and_formation_of_eNOS_complexes" component_2="Activation_of_protein_kinases"/>
+        <map_variables variable_1="AKT_star" variable_2="AKT_star"/>
+        <map_variables variable_1="AKT_tot" variable_2="AKT_tot"/>
+        <map_variables variable_1="PKC_tot" variable_2="PKC_tot"/>
+        <map_variables variable_1="PKC_star" variable_2="PKC_star"/>
+    </connection>
+    <connection>
+        <map_components component_1="NO_sGC" component_2="NO_production"/>
+        <map_variables variable_1="NO_EC" variable_2="NO_EC"/>
+        <map_variables variable_1="Q_NO" variable_2="Q_NO"/>
+        <map_variables variable_1="Q_sGC" variable_2="Q_sGC"/>
+        <map_variables variable_1="Q_RBC" variable_2="Q_RBC"/>
+        <map_variables variable_1="NO_rate" variable_2="NO_rate"/>
+        <map_variables variable_1="J_dif" variable_2="J_dif"/>
+        <map_variables variable_1="cGMP_EC" variable_2="cGMP_EC"/>
+    </connection>
+    <connection>
+        <map_components component_1="Phosphorylation_and_formation_of_eNOS_complexes" component_2="NO_sGC"/>
+        <map_variables variable_1="eNOS_CaM" variable_2="eNOS_CaM"/>
+        <map_variables variable_1="eNOS_CaM_star" variable_2="eNOS_CaM_star"/>
+    </connection>
+    <connection>
+        <map_components component_1="Activation_of_G_proteins" component_2="EC_par"/>
+        <map_variables variable_1="G" variable_2="G"/>
+        <map_variables variable_1="k_a" variable_2="k_a"/>
+        <map_variables variable_1="R_star" variable_2="R_star"/>
+        <map_variables variable_1="Gt" variable_2="Gt"/>
+        <map_variables variable_1="k_d" variable_2="k_d"/>
+        <map_variables variable_1="lambda" variable_2="lambda"/>
+        <map_variables variable_1="IP3" variable_2="IP3"/>
+        <map_variables variable_1="r_f" variable_2="r_f"/>
+        <map_variables variable_1="PIP2" variable_2="PIP2"/>
+        <map_variables variable_1="mu1" variable_2="mu1"/>
+        <map_variables variable_1="alpha" variable_2="alpha"/>
+        <map_variables variable_1="K_cp" variable_2="K_cp"/>
+        <map_variables variable_1="M_ATP" variable_2="M_ATP"/>
+        <map_variables variable_1="r_r" variable_2="r_r"/>
+        <map_variables variable_1="k_PIP2_positive" variable_2="k_PIP2_positive"/>
+        <map_variables variable_1="k_PIP2_negative" variable_2="k_PIP2_negative"/>
+        <map_variables variable_1="PIP3" variable_2="PIP3"/>
+    </connection>
+    <connection>
+        <map_components component_1="Calcium_signalling" component_2="EC_par"/>
+        <map_variables variable_1="cc" variable_2="cc"/>
+        <map_variables variable_1="Ca_c0" variable_2="Ca_c0"/>
+        <map_variables variable_1="Ca_c" variable_2="Ca_c"/>
+        <map_variables variable_1="Ca_b" variable_2="Ca_b"/>
+        <map_variables variable_1="Ca_s" variable_2="Ca_s"/>
+        <map_variables variable_1="q_rel" variable_2="q_rel"/>
+        <map_variables variable_1="q_res" variable_2="q_res"/>
+        <map_variables variable_1="q_out" variable_2="q_out"/>
+        <map_variables variable_1="q_in" variable_2="q_in"/>
+        <map_variables variable_1="k_leak" variable_2="k_leak"/>
+        <map_variables variable_1="v_r" variable_2="v_r"/>
+        <map_variables variable_1="k_rel" variable_2="k_rel"/>
+        <map_variables variable_1="k_2" variable_2="k_2"/>
+        <map_variables variable_1="k_res" variable_2="k_res"/>
+        <map_variables variable_1="k_3" variable_2="k_3"/>
+        <map_variables variable_1="k_out" variable_2="k_out"/>
+        <map_variables variable_1="k_5" variable_2="k_5"/>
+        <map_variables variable_1="q_MSIC" variable_2="q_MSIC"/>
+        <map_variables variable_1="q_CCE" variable_2="q_CCE"/>
+        <map_variables variable_1="q_max" variable_2="q_max"/>
+        <map_variables variable_1="N" variable_2="N"/>
+        <map_variables variable_1="W" variable_2="W"/>
+        <map_variables variable_1="Z" variable_2="Z"/>
+        <map_variables variable_1="W_0" variable_2="W_0"/>
+        <map_variables variable_1="k_CCE" variable_2="k_CCE"/>
+        <map_variables variable_1="Ca_s0" variable_2="Ca_s0"/>
+        <map_variables variable_1="Ca_e" variable_2="Ca_e"/>
+        <map_variables variable_1="psi" variable_2="psi"/>
+        <map_variables variable_1="xi" variable_2="xi"/>
+        <map_variables variable_1="k_on" variable_2="k_on"/>
+        <map_variables variable_1="k_off" variable_2="k_off"/>
+        <map_variables variable_1="B_tot" variable_2="B_tot"/>
+    </connection>
+    <connection>
+        <map_components component_1="Activation_of_protein_kinases" component_2="EC_par"/>
+        <map_variables variable_1="a_PI3K" variable_2="a_PI3K"/>
+        <map_variables variable_1="delta" variable_2="delta"/>
+        <map_variables variable_1="eta" variable_2="eta"/>
+        <map_variables variable_1="k_1p" variable_2="k_1p"/>
+        <map_variables variable_1="k_2p" variable_2="k_2p"/>
+        <map_variables variable_1="AKT_star" variable_2="AKT_star"/>
+        <map_variables variable_1="AKT_tot" variable_2="AKT_tot"/>
+        <map_variables variable_1="PKC_tot" variable_2="PKC_tot"/>
+        <map_variables variable_1="PKC_star" variable_2="PKC_star"/>
+        <map_variables variable_1="k_AKT_positive" variable_2="k_AKT_positive"/>
+        <map_variables variable_1="k_PKC_positive" variable_2="k_PKC_positive"/>
+        <map_variables variable_1="k_AKT_negative" variable_2="k_AKT_negative"/>
+        <map_variables variable_1="k_PKC_negative" variable_2="k_PKC_negative"/>
+        <map_variables variable_1="PIP3_min" variable_2="PIP3_min"/>
+        <map_variables variable_1="PIP3_max" variable_2="PIP3_max"/>
+        <map_variables variable_1="PIP2_tot" variable_2="PIP2_tot"/>
+    </connection>
+    <connection>
+        <map_components component_1="Phosphorylation_and_formation_of_eNOS_complexes" component_2="EC_par"/>
+        <map_variables variable_1="Ca4_CaM" variable_2="Ca4_CaM"/>
+        <map_variables variable_1="k_Ca4_CaM" variable_2="k_Ca4_CaM"/>
+        <map_variables variable_1="theta" variable_2="theta"/>
+        <map_variables variable_1="beta" variable_2="beta"/>
+        <map_variables variable_1="CaM_tot" variable_2="CaM_tot"/>
+        <map_variables variable_1="k_dCaM" variable_2="k_dCaM"/>
+        <map_variables variable_1="eNOS_CaM" variable_2="eNOS_CaM"/>
+        <map_variables variable_1="eNOS_CaM_star" variable_2="eNOS_CaM_star"/>
+        <map_variables variable_1="k_CaM_positive" variable_2="k_CaM_positive"/>
+        <map_variables variable_1="k_CaM_negative" variable_2="k_CaM_negative"/>
+        <map_variables variable_1="k_half_CaM" variable_2="k_half_CaM"/>
+        <map_variables variable_1="eNOS_Cav" variable_2="eNOS_Cav"/>
+        <map_variables variable_1="eNOS_tot" variable_2="eNOS_tot"/>
+        <map_variables variable_1="k_eAKT_positive" variable_2="k_eAKT_positive"/>
+        <map_variables variable_1="k_eAKT_negative" variable_2="k_eAKT_negative"/>
+        <map_variables variable_1="k_eAKT_max" variable_2="k_eAKT_max"/>
+        <map_variables variable_1="k_Thr_positive" variable_2="k_Thr_positive"/>
+        <map_variables variable_1="k_Thr_negative" variable_2="k_Thr_negative"/>
+        <map_variables variable_1="eNOS_Cav_0" variable_2="eNOS_Cav_0"/>
+        <map_variables variable_1="m_1" variable_2="m_1"/>
+    </connection>
+    <connection>
+        <map_components component_1="NO_production" component_2="EC_par"/>
+        <map_variables variable_1="NO_EC" variable_2="NO_EC"/>
+        <map_variables variable_1="NO_EC0" variable_2="NO_EC0"/>
+        <map_variables variable_1="Q_NO" variable_2="Q_NO"/>
+        <map_variables variable_1="eNOS_CaM" variable_2="eNOS_CaM"/>
+        <map_variables variable_1="eNOS_CaM_star" variable_2="eNOS_CaM_star"/>
+        <map_variables variable_1="Phi" variable_2="Phi"/>
+        <map_variables variable_1="Q_sGC" variable_2="Q_sGC"/>
+        <map_variables variable_1="Q_RBC" variable_2="Q_RBC"/>
+        <map_variables variable_1="NO_rate" variable_2="NO_rate"/>
+        <map_variables variable_1="sGC" variable_2="sGC"/>
+        <map_variables variable_1="R_NO_max" variable_2="R_NO_max"/>
+        <map_variables variable_1="a_0" variable_2="a_0"/>
+        <map_variables variable_1="a_1" variable_2="a_1"/>
+        <map_variables variable_1="cGMP_EC" variable_2="cGMP_EC"/>
+        <map_variables variable_1="v_cGMP_max" variable_2="v_cGMP_max"/>
+        <map_variables variable_1="g_0" variable_2="g_0"/>
+        <map_variables variable_1="g_1" variable_2="g_1"/>
+        <map_variables variable_1="X" variable_2="X"/>
+        <map_variables variable_1="k_cGMP" variable_2="k_cGMP"/>
+        <map_variables variable_1="r" variable_2="r"/>
+        <map_variables variable_1="b_0" variable_2="b_0"/>
+        <map_variables variable_1="b_1" variable_2="b_1"/>
+        <map_variables variable_1="lambda_NO" variable_2="lambda_NO"/>
+    </connection>
+    <connection>
+        <map_components component_1="Environment" component_2="kay2"/>
+        <map_variables variable_1="time" variable_2="time"/>
+    </connection>
+    <connection>
+        <map_components component_1="Environment" component_2="model_parameters1"/>
+        <map_variables variable_1="time" variable_2="time"/>
+    </connection>
+    <connection>
+        <map_components component_1="ca_parameters" component_2="asm_ca"/>
+        <map_variables variable_1="l_1" variable_2="l_1"/>
+        <map_variables variable_1="l_2" variable_2="l_2"/>
+        <map_variables variable_1="l_3" variable_2="l_3"/>
+        <map_variables variable_1="l_4" variable_2="l_4"/>
+        <map_variables variable_1="l_5" variable_2="l_5"/>
+        <map_variables variable_1="l_m1" variable_2="l_m1"/>
+        <map_variables variable_1="l_m2" variable_2="l_m2"/>
+        <map_variables variable_1="l_m3" variable_2="l_m3"/>
+        <map_variables variable_1="l_m4" variable_2="l_m4"/>
+        <map_variables variable_1="l_m5" variable_2="l_m5"/>
+        <map_variables variable_1="gamma" variable_2="gamma"/>
+        <map_variables variable_1="delta_SMC" variable_2="delta_SMC"/>
+        <map_variables variable_1="delta2" variable_2="delta2"/>
+        <map_variables variable_1="F" variable_2="F"/>
+        <map_variables variable_1="R" variable_2="R"/>
+        <map_variables variable_1="T" variable_2="T"/>
+        <map_variables variable_1="alpha0" variable_2="alpha0"/>
+        <map_variables variable_1="alpha1" variable_2="alpha1"/>
+        <map_variables variable_1="k_RyR" variable_2="k_RyR"/>
+        <map_variables variable_1="Jer" variable_2="Jer"/>
+        <map_variables variable_1="k_ryr0" variable_2="k_ryr0"/>
+        <map_variables variable_1="k_ryr1" variable_2="k_ryr1"/>
+        <map_variables variable_1="k_ryr2" variable_2="k_ryr2"/>
+        <map_variables variable_1="k_ryr3" variable_2="k_ryr3"/>
+        <map_variables variable_1="Ve" variable_2="Ve"/>
+        <map_variables variable_1="Ke" variable_2="Ke"/>
+        <map_variables variable_1="Vp" variable_2="Vp"/>
+        <map_variables variable_1="Kp" variable_2="Kp"/>
+        <map_variables variable_1="gca" variable_2="gca"/>
+        <map_variables variable_1="Vm" variable_2="Vm"/>
+        <map_variables variable_1="km" variable_2="km"/>
+    </connection>
+    <connection>
+        <map_components component_1="Environment" component_2="kay2"/>
+        <map_variables variable_1="tau" variable_2="tau"/>
+    </connection>
+</model>
